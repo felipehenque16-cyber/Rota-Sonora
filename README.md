@@ -40,3 +40,12 @@ As credenciais OAuth, chaves e tokens devem ficar exclusivamente no servidor, em
 ## Configuração e publicação
 
 A integração exige um projeto no [Google Cloud Console](https://console.cloud.google.com/), a YouTube Data API v3 ativada e credenciais OAuth configuradas. O domínio publicado também precisará ser cadastrado nas origens e URLs de redirecionamento autorizadas do OAuth.
+
+## Ativar o YouTube Music no Vercel
+
+1. Em um projeto no Google Cloud, ative **YouTube Data API v3** e configure a tela de consentimento. Para o primeiro teste de um app externo, adicione a conta que vai testar em **Público → Usuários de teste**.
+2. Crie um cliente OAuth do tipo **Aplicativo da Web**. Em **URIs de redirecionamento autorizados**, cadastre exatamente `https://rota-sonora1.vercel.app/api/youtube`.
+3. Nas variáveis de ambiente de **Production** do Vercel, salve `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `TRILHE_SESSION_SECRET`. Para a última, gere 32 bytes aleatórios (por exemplo, `openssl rand -hex 32`). Não envie o segredo em chat nem adicione ao Git. Faça um novo deploy para aplicar as variáveis.
+4. Calcule uma rota, conecte uma conta autorizada, escolha um estilo, revise as faixas e confirme **Criar playlist privada**. O app usa a API oficial do YouTube, não uma API independente do YouTube Music. Algumas músicas podem não aparecer no Music; o app também oferece o link do YouTube.
+
+A versão inicial solicita o escopo `youtube.force-ssl` exigido pelas operações de playlist. O app usa a autorização para buscar vídeos públicos e criar a playlist que a pessoa confirmar. Não lê histórico nem favoritos. Guarda o token de sessão em cookie criptografado, seguro e inacessível ao JavaScript, sem token de atualização e sem banco de dados. A desconexão encerra a sessão local; a revogação da autorização pode ser feita na conta do Google. A criação é limitada a 32 faixas por vez e usa a cota da API; a interface informa quando há cobertura menor ou criação parcial. A conexão real só pode ser testada depois da configuração acima.

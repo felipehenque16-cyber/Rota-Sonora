@@ -165,3 +165,18 @@ h1, h2, h3, p { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
 *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+/* Consulta de trajeto */
+[hidden]{display:none!important}
+.route-choices{min-width:0;margin:18px 0 0;padding:12px 14px 15px;border:1px solid #91b19b49;border-radius:14px}
+.route-choices legend{padding:0 5px;color:#d9eedc;font-size:.83rem;font-weight:700}
+.route-choices select{appearance:auto;display:block;width:100%;min-height:46px;padding:8px 10px;margin:5px 0 12px;font:inherit;color:#f4fff5;background:#17241d;border:1px solid #91b19b60;border-radius:9px}
+.route-choices select:last-child{margin-bottom:0}
+.route-choices select:focus-visible,.route-result:focus-visible{outline:2px solid #9aebb0;outline-offset:3px}
+.route-result{margin-top:22px;padding:17px;border:1px solid #9aebb060;border-radius:14px;background:#1d3024}
+.route-result h3{font-size:1.05rem;margin:0 0 13px;color:#f1fff2}
+.route-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.route-metrics div{background:#0e1b15;padding:10px;border-radius:9px}
+.route-metrics span,.route-limits{color:#c2d9c7;font-size:.78rem;line-height:1.45}
+.route-metrics strong{display:block;margin-top:4px;color:#a9f1b9;font-size:clamp(1.03rem,4.7vw,1.6rem);line-height:1.2}
+.route-labels{margin:14px 0 7px;color:#e3f6e8;font-size:.86rem;overflow-wrap:anywhere}
+.route-limits{margin:0}

@@ -20,26 +20,19 @@ Para testar localmente com internet: `python3 -m http.server 8000`, e abra `http
 
 ## Integração com YouTube Music
 
-Não existe uma API pública independente do YouTube Music para todas as funções de biblioteca. A integração será feita pela **YouTube Data API v3**, com OAuth 2.0 do Google. A API oficial permite criar playlists no canal autenticado e adicionar vídeos a elas. A disponibilidade de uma faixa dentro da experiência do YouTube Music depende do catálogo e das regras do próprio serviço.
+Não existe uma API pública independente do YouTube Music para todas as funções de biblioteca. A integração usa a **YouTube Data API v3**, com OAuth 2.0 do Google. A API oficial permite criar playlists no canal autenticado e adicionar vídeos a elas. A disponibilidade de uma faixa dentro da experiência do YouTube Music depende do catálogo e das regras do próprio serviço.
 
 Documentação:
 - [YouTube Data API — criar playlists](https://developers.google.com/youtube/data/guides/implementation/playlists)
 - [YouTube Data API — criar uma playlist](https://developers.google.com/youtube/data/reference/rest/v3/playlists/insert)
 - [YouTube Data API — adicionar vídeos à playlist](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert)
 
-## Backend necessário
+## Funções do servidor
 
-O repositório ainda precisa do backend para concluir a autenticação e a criação real das playlists. O cálculo usa uma função leve de mapas no Vercel; ela não implementa login nem acesso ao YouTube. As próximas rotas serão:
-- `GET /api/auth`: inicia o OAuth do Google.
-- `GET /api/auth/callback`: recebe o retorno da autorização.
-- `POST /api/travel`: calcula a rota e sua duração.
-- `POST /api/create-playlist`: cria a playlist e adiciona os vídeos selecionados.
+- `/api/mapa`: busca os locais e calcula a rota de carro.
+- `/api/youtube`: inicia e conclui a autorização do Google, sugere faixas e cria a playlist privada após confirmação.
 
-As credenciais OAuth, chaves e tokens devem ficar exclusivamente no servidor, em variáveis de ambiente. Nunca coloque segredos no HTML ou JavaScript do navegador.
-
-## Configuração e publicação
-
-A integração exige um projeto no [Google Cloud Console](https://console.cloud.google.com/), a YouTube Data API v3 ativada e credenciais OAuth configuradas. O domínio publicado também precisará ser cadastrado nas origens e URLs de redirecionamento autorizadas do OAuth.
+A autenticação real requer o domínio de produção e as variáveis abaixo. Para rodar os testes simulados (sem chamadas ao Google), use `node tests/youtube.test.mjs`.
 
 ## Ativar o YouTube Music no Vercel
 

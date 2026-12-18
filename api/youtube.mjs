@@ -160,14 +160,15 @@ export async function POST(request) {
     if(selected.some(id=>typeof id!=="string"||!idPattern.test(id)||!plan.ids.includes(id))) throw new ApiError("invalid",400);
     for (const [k,value] of recentlyCreated) if (value.exp<Date.now()) recentlyCreated.delete(k);
     if (recentlyCreated.has(plan.planId)) return json(recentlyCreated.get(plan.planId).result,200,h);
+    // Leave enough time to return the link even if the playlist is partial.
+    const deadline=performance.now()+38000;
     const list=await youtube("playlists",{part:"snippet,status"},s,{
       snippet:{title:name},status:{privacyStatus:"private"}
     });
     if (!playlistPattern.test(list.id||"")) throw new ApiError("unknown_create",502);
     const outcome={playlistUrl:"https://music.youtube.com/playlist?list="+list.id,youtubeUrl:"https://www.youtube.com/playlist?list="+list.id,added:0,requested:selected.length,stopped:null};
-    const deadline=Date.now()+33000;
     for (const id of selected) {
-      if(Date.now()>deadline){outcome.stopped="time";break;}
+      if(performance.now()+4800>=deadline){outcome.stopped="time";break;}
       try {
         await youtube("playlistItems",{part:"snippet"},s,{snippet:{playlistId:list.id,resourceId:{kind:"youtube#video",videoId:id}}});
         outcome.added++;

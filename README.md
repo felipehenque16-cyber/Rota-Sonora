@@ -2,11 +2,15 @@
 
 O Trilhê cria uma trilha sonora para acompanhar o tempo de uma viagem. A primeira versão será integrada exclusivamente ao **YouTube Music**, usando a conta Google autorizada pelo próprio usuário.
 
-## Experiência
-1. A pessoa conecta sua conta Google.
-2. Informa o ponto de partida e o destino.
-3. O Trilhê calcula a duração do trajeto.
-4. O sistema seleciona vídeos musicais e cria uma playlist na conta YouTube da pessoa, que poderá ser acessada pelo YouTube Music.
+## O que já funciona
+1. Abra a página inicial e selecione **Calcular meu trajeto**.
+2. Digite cidades com estado ou pontos de referência públicos e selecione **Buscar locais**.
+3. Confirme os pontos encontrados e selecione **Calcular tempo de carro**.
+4. Veja a distância por estrada e a duração estimada. A estimativa não inclui trânsito em tempo real nem paradas.
+
+Este fluxo não exige login ou chaves. Usa a API pública do [Photon](https://github.com/komoot/photon) para buscar os locais e o [servidor OSRM da FOSSGIS](https://routing.openstreetmap.de/about.html) para calcular a rota, sobre dados do [OpenStreetMap](https://www.openstreetmap.org/copyright). O texto pesquisado é enviado ao Photon e as coordenadas selecionadas à FOSSGIS. Não envie endereços particulares. A busca é enviada apenas ao confirmar, sem sugestões enquanto se digita. Os serviços públicos são adequados para testes e baixo volume, sem garantia de disponibilidade; não use esses endpoints como dependência de alto tráfego.
+
+Para testar localmente com internet: `python3 -m http.server 8000`, e abra `http://localhost:8000`. O cálculo é compatível com hospedagem estática por caminhos relativos.
 
 ## Estrutura atual
 - `index.html`: página inicial.
@@ -25,7 +29,7 @@ Documentação:
 
 ## Backend necessário
 
-O repositório ainda precisa do backend para concluir a autenticação e a criação real das playlists. As próximas rotas serão:
+O repositório ainda precisa do backend para concluir a autenticação e a criação real das playlists. O cálculo já funciona sem backend nesta versão; uma rota de API própria pode substituir os provedores públicos depois. As próximas rotas serão:
 - `GET /api/auth`: inicia o OAuth do Google.
 - `GET /api/auth/callback`: recebe o retorno da autorização.
 - `POST /api/travel`: calcula a rota e sua duração.

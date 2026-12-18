@@ -135,6 +135,7 @@
     result.dataset.distanceMeters = String(stats.distance);
     result.hidden = false;
     result.focus();
+    document.dispatchEvent(new CustomEvent("trilhe-route", {detail:{seconds:stats.duration}}));
   }
 
   async function drive(from,to) {

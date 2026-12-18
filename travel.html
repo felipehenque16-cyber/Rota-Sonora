@@ -26,8 +26,33 @@
     <div><span>Distância pela estrada</span><strong id="route-distance"></strong></div>
   </div>
   <p class="route-labels"><span id="route-from-label"></span><span aria-hidden="true"> → </span><span id="route-to-label"></span></p>
-  <p class="route-limits">Sem trânsito em tempo real nem paradas. A playlist ainda não é criada nesta etapa.</p>
+  <p class="route-limits">Sem trânsito em tempo real nem paradas.</p>
 </section>
 
 <p class="card-footnote" id="provider-note"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 7V5a4 4 0 0 1 8 0v2m-9 0h10v7H3V7Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A busca passa pelo Trilhê no Vercel e pelo Photon; os pontos vão para o OSRM (FOSSGIS). Evite endereços privados.</span></p></div></section>
-<footer class="footer"><span>Feito para deixar o caminho ainda melhor.</span><span class="footer-meta"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Corrigir o mapa</a><span>Trilhê <span class="brand-period">●</span></span></span></footer></main><script src="./js/script_rota_viagem.js" defer></script></body></html>
+<section id="music-panel" class="travel-card music-panel" aria-labelledby="music-title">
+  <div class="card-heading"><div><h2 id="music-title">Trilha no YouTube Music</h2><p id="music-route">Calcule o tempo da viagem para começar.</p></div></div>
+  <p class="route-limits">O Trilhê sugere vídeos de música do YouTube com base no estilo que você escolher. Você confere as faixas antes de criar uma playlist privada. Algumas faixas podem não aparecer no YouTube Music.</p>
+  <p id="music-status" role="status" aria-live="polite">Verificando a conexão…</p>
+  <a href="./api/youtube?action=start" class="button button-primary" id="music-connect" hidden>Conectar conta do YouTube</a>
+  <button type="button" class="button music-disconnect" id="music-disconnect" hidden>Desconectar do Trilhê</button>
+  <form id="music-suggest" hidden>
+    <label class="field-label" for="music-style">Estilo da trilha</label>
+    <select id="music-style" name="style"><option value="brasil">MPB e pop brasileiro</option><option value="pop">Pop internacional</option><option value="rock">Rock clássico</option><option value="sertanejo">Sertanejo</option></select>
+    <button class="button button-primary" type="submit">Sugerir faixas</button>
+  </form>
+  <form id="music-create" hidden>
+    <h3>Revise as faixas</h3>
+    <div id="music-tracks"></div>
+    <p id="music-total" class="route-limits" aria-live="polite"></p>
+    <label class="field-label" for="music-name">Nome da playlist privada</label>
+    <input id="music-name" name="title" type="text" maxlength="100" required value="Trilhê — minha viagem">
+    <button class="button button-primary" type="submit">Criar playlist privada</button>
+  </form>
+  <div id="music-result" class="route-result" hidden>
+    <h3 id="music-result-title"></h3><p id="music-result-detail"></p>
+    <a id="music-open" target="_blank" rel="noopener noreferrer" class="button button-primary">Abrir no YouTube Music</a>
+    <a id="youtube-open" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a>
+  </div>
+</section>
+<footer class="footer"><span>Feito para deixar o caminho ainda melhor.</span><span class="footer-meta"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Corrigir o mapa</a><span>Trilhê <span class="brand-period">●</span></span></span></footer></main><script src="./js/script_rota_viagem.js" defer></script><script src="./js/trilha_youtube.js" defer></script></body></html>

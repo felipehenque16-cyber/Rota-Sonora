@@ -7,6 +7,8 @@
   const choices = document.getElementById("route-choices");
   const selectors = ["route-start", "route-end"].map(id => document.getElementById(id));
   const result = document.getElementById("route-result");
+  const hosted = location.hostname.endsWith(".vercel.app");
+  const sameOrigin = new URL("./api/mapa", location.href);
   const settings = {
     search: "https://photon.komoot.io/api/",
     route: "https://routing.openstreetmap.de/routed-car/route/v1/driving/"
@@ -78,7 +80,8 @@
   async function findPlaces(query) {
     const key = comparable(query);
     if (cache.has(key)) return cache.get(key);
-    const url = new URL(settings.search);
+    const url = new URL(hosted ? sameOrigin : settings.search);
+    if (hosted) url.searchParams.set("type","search");
     url.searchParams.set("q", query);
     url.searchParams.set("limit", "5");
     const data = await request(url);
@@ -139,7 +142,9 @@
     if (lastRoute && wait) await new Promise(resolve => setTimeout(resolve, wait));
     lastRoute = performance.now();
     const coordinates = from.lon.toFixed(6) + "," + from.lat.toFixed(6) + ";" + to.lon.toFixed(6) + "," + to.lat.toFixed(6);
-    const data = await request(settings.route + coordinates + "?overview=false&steps=false&radiuses=5000;5000");
+    const api = new URL(sameOrigin);
+    api.search = new URLSearchParams({type:"route",fromLon:from.lon.toFixed(6),fromLat:from.lat.toFixed(6),toLon:to.lon.toFixed(6),toLat:to.lat.toFixed(6)}).toString();
+    const data = await request(hosted ? api : settings.route + coordinates + "?overview=false&steps=false&radiuses=5000;5000");
     if (data?.code === "NoRoute" || data?.code === "NoSegment") throw new Error("Não achei um trajeto de carro entre esses locais. Tente escolher outro ponto.");
     const stats = data?.routes?.[0];
     if (data?.code !== "Ok" || !Number.isFinite(stats?.duration) || stats.duration <= 0 || !Number.isFinite(stats?.distance) || stats.distance <= 0) {
